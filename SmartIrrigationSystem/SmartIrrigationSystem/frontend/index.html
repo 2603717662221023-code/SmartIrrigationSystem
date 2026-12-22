@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Irrigation Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">SMART AGRICULTURE · IoT + MACHINE LEARNING</p>
+      <h1>Smart Irrigation</h1>
+    </div>
+    <div class="connection"><span id="connectionDot" class="dot"></span><span id="connectionText">Connecting…</span></div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <h2>Farm overview</h2>
+        <p>Live environmental readings and irrigation control.</p>
+      </div>
+      <div class="updated">Last update: <strong id="lastSeen">Waiting for ESP32</strong></div>
+    </section>
+
+    <section class="cards">
+      <article class="metric"><span class="metric-label">Soil moisture</span><strong id="moisture">--</strong><span class="metric-unit">percent</span></article>
+      <article class="metric"><span class="metric-label">Temperature</span><strong id="temperature">--</strong><span class="metric-unit">°C</span></article>
+      <article class="metric"><span class="metric-label">Humidity</span><strong id="humidity">--</strong><span class="metric-unit">percent</span></article>
+      <article class="metric"><span class="metric-label">Irrigation prediction</span><strong id="prediction">Waiting</strong><span class="metric-unit">ML result</span></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <div class="panel-heading"><div><h3>Irrigation control</h3><p>Choose automatic prediction or manual control.</p></div><span id="modePill" class="pill">AUTO</span></div>
+        <div class="pump-row"><div><span class="muted">Pump command</span><strong id="pumpStatus" class="pump-off">OFF</strong></div><div class="pump-icon">◉</div></div>
+        <div class="controls">
+          <button id="pumpOn" class="button primary">Pump ON</button>
+          <button id="pumpOff" class="button secondary">Pump OFF</button>
+          <button id="autoMode" class="button outline">Automatic mode</button>
+        </div>
+        <p class="notice">The dashboard sends a command to the ESP32. Always supervise the first pump tests and provide a physical emergency power cut-off.</p>
+        <p id="message" class="message" role="status"></p>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading"><div><h3>Moisture trend</h3><p>Recent readings received by this dashboard.</p></div></div>
+        <canvas id="moistureChart" height="180"></canvas>
+      </article>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="panel-heading"><div><h3>Recent sensor readings</h3><p>Latest readings received from the ESP32.</p></div><button id="refresh" class="button small secondary">Refresh</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Time</th><th>Moisture</th><th>Temperature</th><th>Humidity</th><th>Prediction</th><th>Pump</th></tr></thead><tbody id="historyBody"><tr><td colspan="6">Waiting for readings…</td></tr></tbody></table></div>
+    </section>
+    <footer>Smart Irrigation System · Prototype dashboard</footer>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>
